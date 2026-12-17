@@ -44,3 +44,9 @@ Temporary Items
 
 # Game save file
 save.json
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/

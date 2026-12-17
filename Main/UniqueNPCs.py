@@ -16,7 +16,7 @@ class BentHostSurvivor(NPCs.NPC):
 
     def ask(self, keyword):
         matching = list()
-        for key,item in self.dialogueTree.iteritems():
+        for key,item in self.dialogueTree.items():
             keyList = key.split(",")
             if keyword in keyList:
                 matching.append(item)

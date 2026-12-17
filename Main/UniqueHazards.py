@@ -36,7 +36,7 @@ class LeaningBookshelf(AreasFeatures.Hazard):
         resultString += self.triggerDesc
 
         if player.currentLocation.enemies:
-            enemyHit = player.currentLocation.enemies[random.choice(player.currentLocation.enemies.keys())]
+            enemyHit = player.currentLocation.enemies[random.choice(list(player.currentLocation.enemies.keys()))]
             enemyHit.takeDamage(100)
 
             if enemyHit.name == "Winged Demon":

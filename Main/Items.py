@@ -37,7 +37,7 @@ class Item(object):
         
         #populate optional stats
         if kwargs is not None:
-            for key, value in kwargs.iteritems():
+            for key, value in kwargs.items():
                 setattr(self, key, value)
 
     def get(self, holder, player):
@@ -45,7 +45,7 @@ class Item(object):
         if not self.accessible:
             return self.inaccessibleDesc,True
 
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
             elif self.currentLocation in enemy.protectedThings:
@@ -295,7 +295,7 @@ class RangedWeapon(Weapon):
     
     def reload(self, player):
         sources = list()
-        for item in player.inventory.itervalues():
+        for item in player.inventory.values():
             try:
                 weaponType = item.weaponType
             except AttributeError:
@@ -424,7 +424,7 @@ class Alchohol(Drinkable):
         super(Alchohol, self).__init__(name, description, seenDescription, keywords, useDescription, **kwargs)
         
     def drink(self, player):
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
             elif self.currentLocation in enemy.protectedThings:
@@ -434,7 +434,7 @@ class Alchohol(Drinkable):
 
         sources.append(pyglet.media.load(self.useSound, streaming=False))
         player.increaseIntox(self.alcoholAmount)
-        spiritDecrease = self.alcoholAmount / 2
+        spiritDecrease = self.alcoholAmount // 2
         if spiritDecrease > 10:
             spiritDecrease = 10
         decreaseCap = player.spirit - 49
@@ -487,7 +487,7 @@ class Note(Readable):
     
     def read(self, player):
         sources = list()
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
             elif self.currentLocation in enemy.protectedThings:
@@ -511,7 +511,7 @@ class Key(Item):
         return "Use the key on what?"
     
     def useOn(self, player, recipient):
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
             elif self.currentLocation in enemy.protectedThings:
@@ -557,7 +557,7 @@ class Corpse(Item):
             itemToRemove.currentLocation = None
 
     def search(self, player):
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
             elif self.currentLocation in enemy.protectedThings:
@@ -566,7 +566,7 @@ class Corpse(Item):
         itemsToRemove = []
         resultString = "You look the body over."
         if self.itemsContained:
-            for item in self.itemsContained.itervalues():    #Display all the visible items
+            for item in self.itemsContained.values():    #Display all the visible items
                 if item.firstSeen and item.initSeenDesc:
                     resultString += "\n" + item.initSeenDesc
                 elif item.firstTaken and item.notTakenDesc:

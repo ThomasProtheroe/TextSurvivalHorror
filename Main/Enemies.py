@@ -3,7 +3,7 @@ Created on Aug 3, 2014
 
 @author: Thomas
 '''
-from Items import Corpse
+import Items
 from random import randint
 import pyglet
 
@@ -14,7 +14,7 @@ def createGenerator():
         yield i
 
 def generateId():
-    return generateId.generator.next()
+    return next(generateId.generator)
 generateId.generator = createGenerator()
 
 def getActingEnemies(player):
@@ -58,12 +58,12 @@ def enemyMovement(movingEnemies, enemyDestination, player):
             enemyActions[dictKey] = (resultString, 1)
 
     resultString = ""
-    for key, item in enemyActions.iteritems():
+    for key, item in enemyActions.items():
         resultString += item[0]
         if item[1] > 1:
             resultString += "(" + str(item[1]) + ")"
         resultString += "\n"
-    for key,item in groupEnemyActions.iteritems():
+    for key,item in groupEnemyActions.items():
         resultString += item + "\n"
 
     return resultString
@@ -140,7 +140,7 @@ class Enemy(object):
 
         #populate optional stats
         if kwargs is not None:
-            for key, value in kwargs.iteritems():
+            for key, value in kwargs.items():
                 setattr(self, key, value)
         
     def calcMovement(self, destination, player):
@@ -169,14 +169,14 @@ class Enemy(object):
         return resultString
 
     def trackPlayer(self, player):
-        for link in self.currentLocation.connectedAreas.itervalues():
+        for link in self.currentLocation.connectedAreas.values():
             if player.currentLocation == link.destination:
                 return link
         return False
 
     def travel(self, destination, player):
         self.protectedThings = {}
-        for link in self.currentLocation.connectedAreas.itervalues():
+        for link in self.currentLocation.connectedAreas.values():
             if not link.destination == destination:
                 continue
 
@@ -489,7 +489,7 @@ class TestDemon(Enemy):
         minDamage = 15
         maxDamage = 21
         accuracy = 85
-        corpse = Corpse("Demon Corpse", "The body is covered in wounds and blood is slowly pooling on the floor under it. The air around it stinks of sulphur.", "The freshly butchered body of a large, red-skinned demon is lying on the floor.", "body,demon body,dead demon,demon corpse,corpse,demon")
+        corpse = Items.Corpse("Demon Corpse", "The body is covered in wounds and blood is slowly pooling on the floor under it. The air around it stinks of sulphur.", "The freshly butchered body of a large, red-skinned demon is lying on the floor.", "body,demon body,dead demon,demon corpse,corpse,demon")
         
         kwargs = {
             "actionSpeed":1, 

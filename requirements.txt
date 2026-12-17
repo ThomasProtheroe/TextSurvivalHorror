@@ -1,0 +1,2 @@
+pyglet==1.5.31
+jsonpickle==4.1.4

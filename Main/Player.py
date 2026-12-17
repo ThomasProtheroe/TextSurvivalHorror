@@ -59,10 +59,10 @@ class Player(object):
         
     def addItem(self, itemToAdd):
         if itemToAdd.keywords in self.inventory:
-        	if itemToAdd.stackable:
-        		self.inventory[itemToAdd.keywords].quantity += itemToAdd.quantity
-        	else:
-        		self.inventory[itemToAdd.keywords].quantity += 1
+                if itemToAdd.stackable:
+                        self.inventory[itemToAdd.keywords].quantity += itemToAdd.quantity
+                else:
+                        self.inventory[itemToAdd.keywords].quantity += 1
         else:
             self.inventory[itemToAdd.keywords] = itemToAdd
             itemToAdd.currentLocation = self
@@ -75,7 +75,7 @@ class Player(object):
         if self.armor == itemToRemove:
             self.armor = None
             
-    	if self.inventory[itemToRemove.keywords].quantity > 1 and (not itemToRemove.stackable):
+        if self.inventory[itemToRemove.keywords].quantity > 1 and (not itemToRemove.stackable):
             self.inventory[itemToRemove.keywords].quantity -= 1
         else:
             del self.inventory[itemToRemove.keywords]
@@ -93,8 +93,8 @@ class Player(object):
         if self.isRestricted:
             return self.restrictedDesc
         
-       	try:
-        	return self.mainHand.attack(enemy, self, "heavy")
+        try:
+                return self.mainHand.attack(enemy, self, "heavy")
         except AttributeError:
             return "You are not holding a weapon."
         
@@ -103,9 +103,9 @@ class Player(object):
             return self.restrictedDesc
         
         try:
-        	return self.mainHand.shoot(enemy, self)
+                return self.mainHand.shoot(enemy, self)
         except AttributeError:
-    		return "You are not holding a gun."
+                return "You are not holding a gun."
         
     def reload(self):
         if self.isRestricted:
@@ -230,15 +230,15 @@ class Player(object):
         
     def getActingEnemies(self):
         enemyList = list()
-        for enemy in self.currentLocation.enemies.itervalues():
+        for enemy in self.currentLocation.enemies.values():
             enemyList.append(enemy)
         return enemyList
     
     def getPursuingEnemies(self):
         enemyList = list()
-        for link in self.currentLocation.connectedAreas.itervalues():
+        for link in self.currentLocation.connectedAreas.values():
             if link.destination:
-                for enemy in link.destination.enemies.itervalues():
+                for enemy in link.destination.enemies.values():
                     if not enemy.isChasing:
                         continue
                     else:

@@ -43,7 +43,7 @@ class StandardLockingDoor(AreasFeatures.Door):
         super(StandardLockingDoor, self).__init__(description, keywords, isAccessible, **kwargs)
         
     def tryUnlock(self, usedItem, player):
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
 
@@ -55,7 +55,7 @@ class StandardLockingDoor(AreasFeatures.Door):
 
         if self.keyRequired:
             if not usedItem:
-                for key, item in player.inventory.iteritems():
+                for key, item in player.inventory.items():
                     if item == self.itemToOpen:
                         self.unlock()
                         return self.unlockDesc, True
@@ -73,7 +73,7 @@ class StandardLockingDoor(AreasFeatures.Door):
         self.siblingLink.isAccessible = True
 
     def tryLock(self, usedItem, player):
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
 
@@ -85,7 +85,7 @@ class StandardLockingDoor(AreasFeatures.Door):
 
         if self.keyRequired:
             if not usedItem:
-                for key, item in player.inventory.iteritems():
+                for key, item in player.inventory.items():
                     if item == self.itemToOpen:
                         self.lock()
                         return self.lockDesc, True
@@ -184,7 +184,7 @@ class LockingContainer(AreasFeatures.Container):
         super(LockingContainer, self).__init__(description, keywords, **kwargs)
         
     def tryUnlock(self, usedItem, player):
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
             elif self.currentLocation in enemy.protectedThings:
@@ -195,7 +195,7 @@ class LockingContainer(AreasFeatures.Container):
 
         if self.keyRequired:
             if not usedItem:
-                for key, item in player.inventory.iteritems():
+                for key, item in player.inventory.items():
                     if item == self.itemToOpen:
                         self.unlock()
                         return self.unlockDesc, True
@@ -212,7 +212,7 @@ class LockingContainer(AreasFeatures.Container):
         self.isAccessible = True
 
     def tryLock(self, usedItem, player):
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
 
@@ -221,7 +221,7 @@ class LockingContainer(AreasFeatures.Container):
 
         if self.keyRequired:
             if not usedItem:
-                for key, item in player.inventory.iteritems():
+                for key, item in player.inventory.items():
                     if item == self.itemToOpen:
                         self.unlock()
                         return self.unlockDesc, True

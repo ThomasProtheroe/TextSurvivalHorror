@@ -60,7 +60,7 @@ class NPC(object):
             itemToRemove.currentLocation = None
 
     def dropAllItems(self):
-        for key, item in self.inventory.iteritems():
+        for key, item in self.inventory.items():
             item.firstTaken = False
             self.location.addItem(item)
         
@@ -71,7 +71,7 @@ class NPC(object):
     
     def ask(self, keyword):
         matching = list()
-        for key,item in self.dialogueTree.iteritems():
+        for key,item in self.dialogueTree.items():
             keyList = key.split(",")
             if keyword in keyList:
                 matching.append(item)

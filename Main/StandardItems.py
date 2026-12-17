@@ -238,7 +238,7 @@ class FirstAidKit(Items.Usable):
         super(FirstAidKit, self).__init__(name, description, seenDescription, keywords, useDescription, **kwargs)
 
     def use(self, player):
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
             elif self.currentLocation in enemy.protectedThings:

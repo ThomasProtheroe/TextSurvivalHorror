@@ -24,7 +24,7 @@ class Area(object):
 
         #populate optional stats
         if kwargs is not None:
-            for key, value in kwargs.iteritems():
+            for key, value in kwargs.items():
                 setattr(self, key, value)
         
     def lookAt(self, player):
@@ -34,7 +34,7 @@ class Area(object):
         else:
             desc += "\n" + self.description[self.state] + "\n"
         if self.itemsContained:
-            for item in self.itemsContained.itervalues():    #Display all the visible items
+            for item in self.itemsContained.values():    #Display all the visible items
                 if item.accessible:
                     if item.firstSeen and item.initSeenDesc:
                         desc += "\n" + item.initSeenDesc
@@ -50,10 +50,10 @@ class Area(object):
         if self.NPCs or self.enemies:
             desc += "\n"
         if self.NPCs:
-            for NPC in self.NPCs.itervalues():                  #Display all the NPCs
+            for NPC in self.NPCs.values():                  #Display all the NPCs
                 desc += NPC.seenDescription
         if self.enemies:
-            for enemy in self.enemies.itervalues():         #Display all the enemies
+            for enemy in self.enemies.values():         #Display all the enemies
                 if enemy.firstSeen:
                     enemy.firstSeen = False
                     desc += enemy.firstSeenDesc
@@ -154,7 +154,7 @@ class Feature(object):
 
         #populate optional stats
         if kwargs is not None:
-            for key, value in kwargs.iteritems():
+            for key, value in kwargs.items():
                 setattr(self, key, value)
         
     def lookAt(self, player):
@@ -241,7 +241,7 @@ class Container(Feature):
 
     def displayContents(self):
         desc = ""
-        for item in self.itemsContained.itervalues():    #Display all the visible items
+        for item in self.itemsContained.values():    #Display all the visible items
             if item.firstSeen and item.initSeenDesc:
                 desc += "\n" + item.initSeenDesc
             elif item.firstTaken and item.notTakenDesc:
@@ -277,7 +277,7 @@ class Container(Feature):
         if not self.isAccessible:
             return self.blockedDesc
 
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
             elif self.currentLocation in enemy.protectedThings:
@@ -299,7 +299,7 @@ class Container(Feature):
     def close(self, player):
         if not self.isOpen:
             return "It is already closed."
-        for key, enemy in self.currentLocation.enemies.iteritems():
+        for key, enemy in self.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
         else:
@@ -326,7 +326,7 @@ class Link(object):
 
         #populate optional stats
         if kwargs is not None:
-            for key, value in kwargs.iteritems():
+            for key, value in kwargs.items():
                 setattr(self, key, value)
 
         self.health = self.maxHealth
@@ -353,7 +353,7 @@ class Link(object):
         return resultString, True
         
     def travel(self, player):
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
 
@@ -365,7 +365,7 @@ class Link(object):
         
         #Track chasing enemies and save their chase descriptions for later
         chaseDescriptions = list()
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if enemy.willChase:
                 chaseDescriptions.append(enemy.chaseDesc)
         chaseDescriptions = set(chaseDescriptions)
@@ -412,7 +412,7 @@ class Transition(Link):
         super(Transition, self).__init__(description, keywords, isAccessible, **kwargs)
 
     def travel(self, player):
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
 

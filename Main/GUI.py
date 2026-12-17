@@ -319,7 +319,7 @@ class Window(pyglet.window.Window):
         self.musicPlayer = pyglet.media.Player()
         soundtrackSource = pyglet.media.load(musicFile)
         self.musicPlayer.queue(soundtrackSource)
-        self.musicPlayer.eos_action = pyglet.media.Player.EOS_LOOP
+        self.musicPlayer.loop = True
         self.musicPlayer.play()
 
     def stopBackgroundMusic(self):
@@ -515,7 +515,7 @@ class Window(pyglet.window.Window):
         
         enemyDestination = self.state.player.currentLocation
         
-        print "Player taking action"
+        print("Player taking action")
         turnResult = self.parser.parse(userInput)
         try:
             resultString,turnPassed,sources = turnResult
@@ -535,7 +535,7 @@ class Window(pyglet.window.Window):
             return
         
         if turnPassed:
-            print "Turn has passed. Enemies acting"
+            print("Turn has passed. Enemies acting")
             #Perform enemy actions
             enemyResult, enemySources = Enemies.enemyAction(self.state.player, actingEnemies)
             if (self.parser.command == "go") and (actingEnemies):

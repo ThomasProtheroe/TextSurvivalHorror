@@ -9,13 +9,12 @@ import StandardFeatures
 import UniqueNPCs
 import UniqueItems
 import UniqueEnemies
-from __builtin__ import True
 import UniqueFeatures
 
 class TutorialExit011(AreasFeatures.Area):
      def __init__(self):
         name = " "
-        description = ["Congratulations, you have completed the tutorial!\nPlease send feedback, questions and bug reports to CanadianCavalry@gmail.com\n\nPress enter to return to the menu."]
+        description = ["Congratulations, you have completed the tutorial!\nThanks for playing!\n\nPress enter to return to the menu."]
 
         super(TutorialExit011, self).__init__(name, description)
 
@@ -44,31 +43,31 @@ The mattress is covered in a filthy black mould and reeks of something foul...",
         self.addFeature(AreasFeatures.Feature("You definitely don't remember having this kind of light in your room. Almost burnt out, \
 it flashes on and off periodically.","light,bulb,lightbulb,lamp"))
         closet201 = UniqueFeatures.JacobsRoomCloset201()
-        closet201.setIdNum(001)
+        closet201.setIdNum(1)
         self.addFeature(closet201)
         bindings201 = UniqueFeatures.Bindings201()
-        bindings201.setIdNum(002)
+        bindings201.setIdNum(2)
         self.addFeature(bindings201)
         padlock201 = AreasFeatures.Feature("A heavy steel padlock.", "padlock,lock")
-        padlock201.setIdNum(003)
+        padlock201.setIdNum(3)
         self.addFeature(padlock201)
     
     #Links
         door201A = StandardFeatures.StandardOpenDoor("You don't remember your door looking so dilapidated and worn, and you certainly don't recall a padlock on it.", "door,east door, east")
-        door201A.setIdNum(004)
+        door201A.setIdNum(4)
      
     #Container
         table201 = StandardFeatures.AlwaysOpenContainer("You don't remember having this flimsy metal table in your room. It's been dragged \
 so close to your bed it's actually touching the frame.", "table,metal table")
-        table201.setIdNum(005)
+        table201.setIdNum(5)
         self.addFeature(table201)
     
     #Items
         scalpel201 = UniqueItems.Scalpel201()
-        scalpel201.setIdNum(006)
+        scalpel201.setIdNum(6)
         table201.addItem(scalpel201)
         tools201 = UniqueItems.TortureTools201()
-        tools201.setIdNum(007)
+        tools201.setIdNum(7)
         table201.addItem(tools201)
     
     #NPCs
@@ -81,18 +80,18 @@ so close to your bed it's actually touching the frame.", "table,metal table")
             return
         
         self.roomState = 1
-        for feature in self.features.itervalues():
-            if feature.idNum == 001:
+        for feature in self.features.values():
+            if feature.idNum == 1:
                 feature.isAccessible = True
-            elif feature.idNum == 005:
-                for item in feature.itemsContained.itervalues():
-                    if item.idNum == 006:
+            elif feature.idNum == 5:
+                for item in feature.itemsContained.values():
+                    if item.idNum == 6:
                         item.makeAccessible()
                         item.description = "A common surgical tool. Sharp and lightweight, but its small size and tiny reach make it a poor weapon."
-                    elif item.idNum == 007:
+                    elif item.idNum == 7:
                         item.makeInAccessible("None of the other tools look very useful.")
-            elif feature.idNum == 003:
+            elif feature.idNum == 3:
                 feature.description = "The padlock was completely destroyed by the shots. What remains of it is lying in a pile on the floor."
                 
-        for link in self.connectedAreas.itervalues():
+        for link in self.connectedAreas.values():
             link.isAccessible = True

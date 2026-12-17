@@ -2,7 +2,7 @@ import AreasFeatures
 import StandardItems
 
 def findMatchingInventory(player, keyword, matching):
-    for key,item in player.inventory.iteritems():
+    for key,item in player.inventory.items():
         keyList = key.split(",")
         if keyword in keyList:
             matching.append(item)
@@ -10,34 +10,34 @@ def findMatchingInventory(player, keyword, matching):
     return matching
     
 def findMatching(player, keyword, matching):
-    for key,item in player.currentLocation.connectedAreas.iteritems():
+    for key,item in player.currentLocation.connectedAreas.items():
         keyList = key.split(",")
         if keyword in keyList:
             matching.append(item)
 
-    for key,item in player.currentLocation.itemsContained.iteritems():
+    for key,item in player.currentLocation.itemsContained.items():
         keyList = key.split(",")
         if keyword in keyList:
             matching.append(item)
             
-    for key,item in player.currentLocation.enemies.iteritems():
+    for key,item in player.currentLocation.enemies.items():
         keyList = key.split(",")
         if keyword in keyList:
             matching.append(item)
             
-    for key,item in player.currentLocation.NPCs.iteritems():
+    for key,item in player.currentLocation.NPCs.items():
         keyList = key.split(",")
         if keyword in keyList:
             matching.append(item)
             
-    for key,item in player.currentLocation.features.iteritems():
+    for key,item in player.currentLocation.features.items():
         keyList = key.split(",")
         if keyword in keyList:
             matching.append(item)
             
-    for feature in player.currentLocation.features.itervalues():
+    for feature in player.currentLocation.features.values():
         if (isinstance(feature, AreasFeatures.Container)) and (feature.isOpen == True):
-            for key,item in feature.itemsContained.iteritems():
+            for key,item in feature.itemsContained.items():
                 keyList = key.split(",")
                 if keyword in keyList:
                     matching.append(item)
@@ -48,19 +48,19 @@ def findMatchingWithHolder(player, keyword, matching):
     matching = findMatching(player, keyword, matching)
     holder = None
 
-    for key,item in player.currentLocation.itemsContained.iteritems():
+    for key,item in player.currentLocation.itemsContained.items():
             keyList = key.split(",")
             if keyword in keyList:
                 holder = player.currentLocation
     
-    for feature in player.currentLocation.features.itervalues():
+    for feature in player.currentLocation.features.values():
         if (isinstance(feature, AreasFeatures.Container)) and (feature.isOpen == True):
-            for key,item in feature.itemsContained.iteritems():
+            for key,item in feature.itemsContained.items():
                 keyList = key.split(",")
                 if keyword in keyList:
                     holder = feature
 
-    for key,item in player.inventory.iteritems():
+    for key,item in player.inventory.items():
         keyList = key.split(",")
         if (keyword in keyList) and (len(matching) == 0):
             matching.append(item)
@@ -110,7 +110,7 @@ def use(player, keyword):
 
 def useOn(player, targetKeyword, recipientKeyword):
     matchingTarget = list()
-    for key,item in player.inventory.iteritems():           #first we find the item to be used, which will be an item
+    for key,item in player.inventory.items():           #first we find the item to be used, which will be an item
         keyList = key.split(",")
         if targetKeyword in keyList:
             matchingTarget.append(item)
@@ -118,7 +118,7 @@ def useOn(player, targetKeyword, recipientKeyword):
     if len(matchingTarget) > 1:
         return "You need to be more specific"
     
-    for key,item in player.currentLocation.itemsContained.iteritems():          #didn't find the item in the players inventory, so we
+    for key,item in player.currentLocation.itemsContained.items():          #didn't find the item in the players inventory, so we
         keyList = key.split(",")                                                #search the room for it
         if targetKeyword in keyList:
             matchingTarget.append(item)
@@ -131,7 +131,7 @@ def useOn(player, targetKeyword, recipientKeyword):
         target = matchingTarget[0]                                            #by here we have found the item to use if it exists
         
     matching = list()
-    for key,item in player.currentLocation.features.iteritems():          #now we find the recipient, which will be a feature or link
+    for key,item in player.currentLocation.features.items():          #now we find the recipient, which will be a feature or link
         keyList = key.split(",")
         if recipientKeyword in keyList:
             matching.append(item)
@@ -139,7 +139,7 @@ def useOn(player, targetKeyword, recipientKeyword):
     if len(matching) > 1:
         return "You need to be more specific."
                                                                             
-    for key,item in player.currentLocation.connectedAreas.iteritems():      #Now we search in the links list
+    for key,item in player.currentLocation.connectedAreas.items():      #Now we search in the links list
         keyList = key.split(",")
         if recipientKeyword in keyList:
             matching.append(item)
@@ -539,7 +539,7 @@ def inventory(player):
         return "You are not carrying anything."
     
     inventoryString = "Your current inventory:\n"
-    for item in player.inventory.itervalues():
+    for item in player.inventory.values():
         inventoryString += item.name.title()
         if item.quantity > 1:
             inventoryString += " (" + str(item.quantity) + ")"

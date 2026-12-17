@@ -37,7 +37,7 @@ class TutorialExitGate(StandardFeatures.StandardLockingDoor):
         return desc
 
     def tryUnlock(self, usedItem, player):
-        for key, enemy in player.currentLocation.enemies.iteritems():
+        for key, enemy in player.currentLocation.enemies.items():
             if self in enemy.protectedThings:
                 return enemy.protectedThings[self]
 
@@ -46,7 +46,7 @@ class TutorialExitGate(StandardFeatures.StandardLockingDoor):
 
         if self.keyRequired:
             if not usedItem:
-                for key, item in player.inventory.iteritems():
+                for key, item in player.inventory.items():
                     if item == self.itemToOpen:
                         self.unlock(player)
                         return self.unlockDesc, True
